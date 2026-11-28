@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { 
-  Box, 
-  Paper, 
-  Typography, 
-  TextField, 
-  Button, 
-  Grid, 
-  Stack,
-  InputAdornment,
-  CircularProgress, 
-  Alert,       
-  Snackbar
+import {
+    Box,
+    Paper,
+    Typography,
+    TextField,
+    Button,
+    Grid,
+    Stack,
+    InputAdornment,
+    CircularProgress,
+    Alert,
+    Snackbar
 } from '@mui/material';
 
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -28,11 +28,11 @@ function Input({ onSimulationComplete }) {
         const file = event.target.files[0];
         if (file) {
             setFileName(file.name);
-            
+
             const reader = new FileReader();
             reader.onload = (e) => {
                 const content = e.target.result;
-                setManualText(content); 
+                setManualText(content);
             };
             reader.readAsText(file);
         }
@@ -55,7 +55,7 @@ function Input({ onSimulationComplete }) {
         setError('');
 
         const configText = `quantum:${quantum}\naging:${aging}`;
-        
+
         try {
             const configResponse = await fetch('http://localhost:8080/escalonator/config', {
                 method: 'PUT',
@@ -78,11 +78,11 @@ function Input({ onSimulationComplete }) {
             }
 
             const data = await procsResponse.json();
-            
+
             if (onSimulationComplete) {
                 onSimulationComplete(data);
             }
-            
+
         } catch (err) {
             setError(err.message || 'Ocorreu um erro inesperado.');
         } finally {
@@ -117,15 +117,15 @@ function Input({ onSimulationComplete }) {
                     sx={{ width: 250 }}
                 />
             </Box>
-            
+
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '0 auto' }}>
-                <Box sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', gap: 6, mb: 4}}>
+                <Box sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', gap: 6, mb: 4 }}>
                     <Box sx={{ flex: 1 }}>
                         <Grid item xs={12} md={6}>
                             <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 'bold' }}>
                                 ENTRADA DE TEXTO MANUAL
                             </Typography>
-                            
+
                             <TextField
                                 multiline
                                 rows={9}
@@ -149,7 +149,7 @@ function Input({ onSimulationComplete }) {
                                 <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 'bold' }}>
                                     FILE UPLOAD (.TXT)
                                 </Typography>
-                                
+
                                 <Button
                                     component="label"
                                     disabled={isLoading}
@@ -192,18 +192,18 @@ function Input({ onSimulationComplete }) {
 
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, width: '100%' }}>
                     <Stack direction="row" spacing={2} justifyContent="flex-end" sx={{ mt: 4 }}>
-                        <Button 
-                            variant="contained" 
-                            color="inherit" 
+                        <Button
+                            variant="contained"
+                            color="inherit"
                             onClick={handleClear}
                             disabled={isLoading}
                         >
                             Resetar
                         </Button>
-                        <Button 
-                            variant="contained" 
-                            color="primary" 
-                            onClick={handleSubmit} 
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            onClick={handleSubmit}
                             size="large"
                             disabled={isLoading}
                             startIcon={isLoading ? <CircularProgress size={20} color="inherit" /> : null}

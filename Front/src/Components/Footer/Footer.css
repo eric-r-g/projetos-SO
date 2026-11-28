@@ -1,0 +1,16 @@
+.mainBox{
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+.tableCell{
+    align-items: baseline;
+    justify-content: center;
+    border-bottom: none !important;
+}
+
+.linkBox{
+    display: flex;
+    gap: 1rem;
+}

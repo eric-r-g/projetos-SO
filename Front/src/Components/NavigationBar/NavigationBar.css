@@ -1,0 +1,28 @@
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.active{
+  background-color: #1e1e1e;
+  color: white;
+  transform: translateY(5px);
+}
+
+nav a {
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.5s ease;
+}
+
+.inactive:hover {
+  background-color: #3e3e3e;
+  color: white;
+  transform: translateY(5px);
+}
