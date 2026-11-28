@@ -5,7 +5,6 @@
 #include <map>
 
 class PagerOPT : Pager {
-
     public:
     using Pager::Pager;
     saida_pag access() override;

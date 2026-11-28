@@ -19,6 +19,8 @@
 #include "pager/pagerFIFO.h"
 #include "pager/pagerLRU.h"
 #include "pager/pagerNRU.h"
+#include "pager/pagerCLOCK.h"
+#include "pager/pagerOPT.h"
 #include "pager/pagerLFU.h"
 #include "pager/pagerMFU.h"
 
@@ -237,16 +239,16 @@ int main() {
 
 	PagerFIFO pagfifo(sz, accseq);
 	PagerLRU paglru(sz, accseq);
-	// PagerOPTIMAL pagfifo(sz, accseq);
-	// PagerCLOCK pagfifo(sz, accseq);
+	PagerOPT pagopt(sz, accseq);
+	PagerCLOCK pagclock(sz, accseq);
 	PagerNRU pagnru(sz, accseq);
 	PagerLFU paglfu(sz, accseq);
 	PagerMFU pagmfu(sz, accseq);
 
 	if (pag_policy_str == "fifo") sp = pagfifo.access();
 	else if (pag_policy_str == "lru") sp = paglru.access();
-	// else if (pag_policy_str == "optimal") pp = OPTIMAL;
-	// else if (pag_policy_str == "clock") pp = CLOCK;
+	else if (pag_policy_str == "optimal") sp = pagopt.access();
+	else if (pag_policy_str == "clock") sp = pagclock.access();
 	else if (pag_policy_str == "nru") sp = pagnru.access();
 	else if (pag_policy_str == "lfu") sp = paglfu.access();
 	else if (pag_policy_str == "mfu") sp = pagmfu.access();

@@ -1,5 +1,5 @@
-#ifndef PAGER_OPT_H
-#define PAGER_OPT_H
+#ifndef PAGER_CLOCK_H
+#define PAGER_CLOCK_H
 
 #include "pager/pager.h"
 #include <map>

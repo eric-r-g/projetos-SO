@@ -3,6 +3,8 @@
 
 #include "pager/pager.h"
 
+#include <queue>
+
 class PagerLRU : Pager {
     protected:
     std::priority_queue<std::pair<int,int>, std::vector<std::pair<int,int>>, std::greater<std::pair<int,int>>> last_use;

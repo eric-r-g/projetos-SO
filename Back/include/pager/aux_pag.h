@@ -20,7 +20,7 @@ enum horm {
 
 struct saida_pag {
     std::vector<horm> horms;
-    int disk_writes;
+    int disk_writes = 0;
     int evictions = 0;
 };
 
