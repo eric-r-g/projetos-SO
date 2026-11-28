@@ -23,6 +23,8 @@ saida_pag PagerLFU::access() {
     atual.t = t++;
 
 	if (!pages.count(a.page_id)) {
+        sp.horms.push_back(MISS);
+        
 	    if (!available) {
 		sp.evictions++;
             int id_rem = (*s.begin()).id;
