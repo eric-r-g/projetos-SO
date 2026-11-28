@@ -1,7 +1,5 @@
 #include "pager/pagerLRU.h"
 
-#include <iostream>
-
 saida_pag PagerLRU::access() {
     saida_pag sp;
     for (acc a : accseq) {
