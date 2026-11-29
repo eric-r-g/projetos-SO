@@ -9,6 +9,7 @@ function NavigationBar({ active }) {
             <nav>
                 <Link to="/escalonador" className={active === "escalonador" ? "active" : "inactive"}>Escalonador</Link>
                 <Link to="/armazenamento" className={active === "armazenamento" ? "active" : "inactive"}>Armazenamento</Link>
+                <Link to="/paginacao" className={active === "paginacao" ? "active" : "inactive"}>Paginação</Link>
             </nav>
         </Box>
     )
