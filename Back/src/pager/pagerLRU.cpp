@@ -1,7 +1,6 @@
 #include "pager/pagerLRU.h"
 
 saida_pag PagerLRU::access() {
-    saida_pag sp;
     for (acc a : accseq) {
 	if (!pages.count(a.page_id)) {
 	    sp.horms.push_back(MISS);
