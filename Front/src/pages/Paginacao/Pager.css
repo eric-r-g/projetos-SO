@@ -1,0 +1,19 @@
+.contentBox{
+    margin-top: 50px;
+}
+
+.cardContent{
+    display: block;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+}
+
+.buttonsBox{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 10px;
+}
